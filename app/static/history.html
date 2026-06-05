@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>История - AI Exam Prep</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script defer src="/static/js/history.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">AI Exam Prep</a>
+    <nav class="nav">
+      <a href="/">Тренировка</a>
+      <a href="/history">История</a>
+      <a href="/admin">Админ</a>
+      <button id="themeToggle" class="icon-button" type="button" title="Переключить тему">◐</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">История результатов</p>
+      <h1>Статистика и динамика подготовки</h1>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat"><span id="averageScore">0</span><small>Средний балл</small></div>
+      <div class="stat"><span id="completedCount">0</span><small>Пройдено билетов</small></div>
+      <div class="stat"><span id="bestScore">0</span><small>Лучший результат</small></div>
+      <div class="stat"><span id="worstScore">0</span><small>Худший результат</small></div>
+    </section>
+
+    <section class="chart-wrap">
+      <canvas id="progressChart" width="960" height="320"></canvas>
+    </section>
+
+    <section id="historyList" class="history-list"></section>
+  </main>
+</body>
+</html>

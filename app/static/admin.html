@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ - AI Exam Prep</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script defer src="/static/js/admin.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">AI Exam Prep</a>
+    <nav class="nav">
+      <a href="/">Тренировка</a>
+      <a href="/history">История</a>
+      <a href="/admin">Админ</a>
+      <button id="themeToggle" class="icon-button" type="button" title="Переключить тему">◐</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">Административная панель</p>
+      <h1>Управление билетами</h1>
+    </section>
+
+    <section class="admin-layout">
+      <form id="ticketForm" class="editor">
+        <input id="ticketId" type="hidden">
+        <label>Номер билета <input id="number" type="number" min="1" required></label>
+        <label>Тема <input id="topic" type="text" value="Общее" required></label>
+        <label>Вопрос <textarea id="question" required></textarea></label>
+        <label>Эталонный ответ <textarea id="referenceAnswer" required></textarea></label>
+        <div class="button-row">
+          <button class="primary-button" type="submit">Сохранить</button>
+          <button id="resetFormBtn" class="secondary-button" type="button">Очистить</button>
+        </div>
+      </form>
+
+      <section class="importer">
+        <h2>Импорт JSON</h2>
+        <textarea id="importJson" placeholder='[{"number":1,"topic":"Python","question":"...","reference_answer":"..."}]'></textarea>
+        <button id="importBtn" class="secondary-button" type="button">Импортировать</button>
+      </section>
+    </section>
+
+    <section>
+      <div class="list-head">
+        <h2>Все билеты</h2>
+        <input id="adminSearch" type="search" placeholder="Поиск">
+      </div>
+      <div id="ticketsList" class="tickets-list"></div>
+    </section>
+  </main>
+</body>
+</html>

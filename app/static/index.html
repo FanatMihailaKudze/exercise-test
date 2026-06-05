@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Exam Prep</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">AI Exam Prep</a>
+    <nav class="nav">
+      <a href="/">Тренировка</a>
+      <a href="/history">История</a>
+      <a href="/admin">Админ</a>
+      <button id="themeToggle" class="icon-button" type="button" title="Переключить тему">◐</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Подготовка с ИИ</p>
+        <h1>Тренируйте ответы по билетам и получайте разбор за секунды.</h1>
+        <p class="hero-text">Сайт выбирает билет, запускает таймер, принимает ответ и сохраняет результат в историю.</p>
+      </div>
+      <div class="hero-panel">
+        <div class="metric">
+          <span id="miniCount">0</span>
+          <small>попыток</small>
+        </div>
+        <div class="metric">
+          <span id="miniAverage">0</span>
+          <small>средний балл</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="control-panel">
+        <label>
+          Поиск
+          <input id="searchInput" type="search" placeholder="Текст вопроса">
+        </label>
+        <label>
+          Тема
+          <select id="topicFilter">
+            <option value="">Все темы</option>
+          </select>
+        </label>
+        <label>
+          Режим
+          <select id="modeSelect">
+            <option value="study">Обучение</option>
+            <option value="exam">Экзамен</option>
+          </select>
+        </label>
+        <label>
+          Таймер, минут
+          <input id="timerMinutes" type="number" min="1" max="60" value="10">
+        </label>
+        <button id="randomTicketBtn" class="primary-button" type="button">Получить случайный билет</button>
+        <button id="startTimerBtn" class="secondary-button" type="button">Запустить таймер</button>
+        <div class="timer" id="timerDisplay">10:00</div>
+      </aside>
+
+      <section class="ticket-area">
+        <div class="ticket-card">
+          <div class="ticket-meta">
+            <span id="ticketNumber">Билет не выбран</span>
+            <span id="ticketTopic">-</span>
+          </div>
+          <h2 id="ticketQuestion">Нажмите кнопку, чтобы получить случайный билет.</h2>
+          <div id="referenceBox" class="reference hidden">
+            <h3>Эталонный ответ</h3>
+            <p id="referenceAnswer"></p>
+          </div>
+        </div>
+
+        <label class="answer-label" for="studentAnswer">Ваш ответ</label>
+        <textarea id="studentAnswer" placeholder="Напишите ответ развернуто: определения, примеры, важные детали."></textarea>
+        <button id="checkAnswerBtn" class="primary-button wide" type="button">Проверить ответ</button>
+
+        <section id="feedback" class="feedback hidden">
+          <div class="score-ring"><span id="scoreValue">0</span></div>
+          <div>
+            <h2>Разбор ответа</h2>
+            <p id="finalComment"></p>
+          </div>
+          <div class="feedback-grid">
+            <article>
+              <h3>Ошибки</h3>
+              <ul id="errorsList"></ul>
+            </article>
+            <article>
+              <h3>Недостающая информация</h3>
+              <ul id="missingList"></ul>
+            </article>
+            <article>
+              <h3>Рекомендации</h3>
+              <ul id="recommendationsList"></ul>
+            </article>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
